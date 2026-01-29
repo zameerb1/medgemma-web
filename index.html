@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedGemma - Medical Image Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MedGemma</h1>
+            <p class="subtitle">AI-Powered Medical Image Analysis</p>
+        </header>
+
+        <div class="settings-bar">
+            <label for="serverUrl">Server URL:</label>
+            <input type="text" id="serverUrl" placeholder="http://100.126.157.48:8001">
+            <button onclick="testConnection()" class="btn-secondary">Test Connection</button>
+            <span id="connectionStatus"></span>
+        </div>
+
+        <main>
+            <div class="upload-section">
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag & drop medical image here</p>
+                        <p class="or">or</p>
+                        <label class="btn-primary">
+                            Browse Files
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="imagePreview" alt="Preview">
+                    <button onclick="clearImage()" class="btn-clear">Clear</button>
+                </div>
+            </div>
+
+            <div class="options-section">
+                <div class="option-group">
+                    <label for="analysisType">Analysis Type:</label>
+                    <select id="analysisType">
+                        <option value="general">General Analysis</option>
+                        <option value="xray">X-Ray Analysis</option>
+                        <option value="ct">CT Scan Analysis</option>
+                        <option value="pathology">Pathology/Histology</option>
+                        <option value="custom">Custom Prompt</option>
+                    </select>
+                </div>
+
+                <div class="option-group" id="customPromptGroup" style="display: none;">
+                    <label for="customPrompt">Custom Prompt:</label>
+                    <textarea id="customPrompt" rows="3" placeholder="Enter your question about the image..."></textarea>
+                </div>
+
+                <button onclick="analyzeImage()" class="btn-analyze" id="analyzeBtn" disabled>
+                    <span class="btn-text">Analyze Image</span>
+                    <span class="btn-loading" style="display: none;">
+                        <svg class="spinner" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/>
+                        </svg>
+                        Analyzing...
+                    </span>
+                </button>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h2>Analysis Result</h2>
+                <div class="result-content" id="resultContent"></div>
+                <button onclick="copyResult()" class="btn-secondary">Copy to Clipboard</button>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Google's MedGemma AI Model</p>
+            <p class="disclaimer">For research purposes only. Not for clinical diagnosis.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
